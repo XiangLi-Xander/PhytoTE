@@ -1,0 +1,26 @@
+# Model weights
+# best.pt exceeds GitHub's 100 MB file limit, so it is split into parts
+weights/final_main_markers/best.pt
+*.pt
+*.joblib
+!weights/ml_baseline/best.joblib
+
+# Run outputs / caches
+runs/
+logs/
+**/__pycache__/
+*.pyc
+*.tiff
+*.log
+
+# Large data (download separately; see README)
+data/bert_cache/
+data/bert_cache_blocks/
+data/ref/
+data/te_combined.tsv
+data/te_combined_pair_k3.tsv
+data/subset5.tsv
+data/*_test.tsv
+
+# Keep the tiny smoke-test inputs and their output
+!examples/demo_predicted_te.tsv

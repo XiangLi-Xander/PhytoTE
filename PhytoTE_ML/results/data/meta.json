@@ -1,0 +1,28 @@
+{
+  "model": "hist_gbdt",
+  "modes": [
+    "agnostic"
+  ],
+  "species_order": [
+    "ath",
+    "bna",
+    "gmx",
+    "sly",
+    "osa",
+    "sbi",
+    "zma",
+    "tae",
+    "cre"
+  ],
+  "species_label": {
+    "ath": "A. thaliana",
+    "bna": "B. napus",
+    "gmx": "G. max",
+    "sly": "S. lycopersicum",
+    "osa": "O. sativa",
+    "sbi": "S. bicolor",
+    "zma": "Z. mays",
+    "tae": "T. aestivum",
+    "cre": "C. reinhardtii"
+  }
+}

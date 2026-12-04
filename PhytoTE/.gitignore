@@ -1,0 +1,28 @@
+# ---- large data / caches (rebuildable; not for git) ----
+data/bert_cache
+data/bert_cache/
+data/ref/
+data/te_combined_pair_k3.tsv
+data/subset5.tsv
+data/*_test.tsv
+
+# ---- run outputs (checkpoints / logs / reports) ----
+runs/
+logs/
+*.log
+*.pt
+*.tiff
+
+# ---- tools binaries ----
+tools/diamond
+
+# ---- local scratch / archives ----
+_archive/
+*.bak_*
+data/refs/
+
+# ---- python ----
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/

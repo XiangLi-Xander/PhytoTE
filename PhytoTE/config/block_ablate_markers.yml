@@ -1,0 +1,90 @@
+seed: 42
+output_dir: runs/block_ablate_markers
+data:
+  path: data/te_combined_pair_k3.tsv
+  abundance_type: tpm
+  val_frac: 0.15
+  test_frac: 0.15
+  split_column: split
+  condition_column: pair_id
+  context_features: default
+  bert_cache: data/bert_cache_blocks
+  bert_cache_in_ram: false
+  translation_markers:
+    path: data/translation_markers.tsv
+    key: pair_id
+    n_components: 8
+    standardize: true
+    min_coverage: 0.0
+    markers:
+    - AT1G07940
+    - AT1G09620
+    - AT1G09640
+    - AT1G13950
+    - AT1G36730
+    - AT1G56070
+    - AT2G39820
+    - AT3G08720
+    - AT3G08730
+    - AT3G11710
+    - AT3G13640
+    - AT3G13920
+    - AT3G26400
+    - AT3G56150
+    - AT3G57290
+    - AT3G59410
+    - AT3G60240
+    - AT4G18040
+    - AT4G27650
+    - AT4G31180
+    - AT4G34110
+    - AT5G05470
+    - AT5G20920
+    - AT5G21160
+    - AT5G27640
+    - AT5G35620
+    - AT5G47010
+    - AT5G47880
+    - AT5G57870
+  # Front / middle / back block budget (2026-11-19), identical to the main model.
+  mrnabert_budget:
+    mode: blocks
+    utr5: 150
+    cds_start: 220
+    cds_end: 60
+    utr3_start: 40
+    utr3_end: 40
+    utr5_block: 60
+    cds_block: 220
+    utr3_block: 60
+model:
+  encoder: mrnabert
+  seq_module: cnn
+  d_model: 256
+  dropout: 0.4
+  use_condition: false
+  use_markers: false
+  mrnabert:
+    path: ../base_models/mRNABERT/models/mRNABERT
+    freeze: false
+  fusion:
+    hidden: 256
+train:
+  epochs: 60
+  batch_size: 32
+  lr: 0.0002
+  lr_backbone: 1.0e-05
+  weight_decay: 0.05
+  grad_clip: 1.0
+  patience: 8
+  freeze_mode: fixed
+  freeze_epochs: 60
+  freeze_aware_schedule: false
+  warmup_epochs: 5
+  scheduler: cosine
+  ema_decay: 0.999
+  select_metric: r2
+  amp: true
+  num_workers: 24
+  device: cuda
+  loss: mse_rank

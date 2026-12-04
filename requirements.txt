@@ -1,0 +1,11 @@
+# PhytoTE (deep model) inference + demo
+torch>=2.1
+numpy>=1.22
+pandas>=1.5
+pyyaml>=6.0
+scikit-learn>=1.0
+transformers==4.32.0
+
+# PhytoTE_ML (traditional-ML baseline) and figures
+joblib>=1.1
+matplotlib>=3.5

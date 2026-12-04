@@ -1,0 +1,11 @@
+{
+  "feature_set": "abundance_only",
+  "feature_version": 3,
+  "features": [
+    "abundance"
+  ],
+  "source": "manual: keep only RNA-seq abundance (TPM); drop all other handcrafted features",
+  "unit": "abundance_only",
+  "top_k": 1,
+  "needs_reference": []
+}

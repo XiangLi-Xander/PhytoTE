@@ -1,0 +1,7 @@
+{
+  "feature_set": "no_abundance",
+  "feature_version": 3,
+  "features": ["log_utr5_len", "log_cds_len", "log_utr3_len", "log_tx_len", "utr5_gc", "cds_gc", "utr3_gc"],
+  "source": "default 8-D context minus log_abundance (expression ablation)",
+  "needs_reference": []
+}
